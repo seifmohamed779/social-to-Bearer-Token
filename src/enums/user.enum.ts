@@ -1,0 +1,13 @@
+
+export enum GenderEnum{
+    MALE,
+    FEMALE
+}
+export enum AccessEnum{
+    USER=0,
+    ADMIN=1
+}
+export const AcceptTypedEnum={
+    image:["image/png","image/jpg"],
+    pdf:["application/pdf"]
+}
