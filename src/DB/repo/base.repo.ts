@@ -1,4 +1,4 @@
-import type{ Model, QueryOptions } from "mongoose";
+import type{ Model, QueryOptions, UpdateQuery } from "mongoose";
 import { ProjectionType } from "mongoose";
 import { QueryFilter } from "mongoose";
 
@@ -23,10 +23,20 @@ findID=async ({id,options}:{
 })=> {
 return await this.model.findById(id,options)
 }
-findAndDel=async({id,options}:{
+findAndDel = async ({id,options}:{
     id:any,
     options:QueryOptions
-})=>{
+}) => {
     return await this.model.findByIdAndDelete(id,options)
 }
+findandUpdate=async({filter,update,options={}}:{
+    filter:QueryFilter<T>,
+    update:UpdateQuery<T>,
+    options?:QueryOptions<T>
+})=>{
+    return await this.model.findOneAndUpdate(filter,update,options,
+    )
 }
+}
+
+

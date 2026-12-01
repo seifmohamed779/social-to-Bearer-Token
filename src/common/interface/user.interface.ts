@@ -1,3 +1,4 @@
+import mongoose from "mongoose"
 import { AccessEnum, GenderEnum } from "../../enums/user.enum.js"
 
 export interface IUSER{
@@ -13,5 +14,8 @@ export interface IUSER{
     profilePic:string,
     coverPic:string,
     DeletedAt:string,
-    changeTime:string
+    changeTime:string,
+    followers?:mongoose.Types.ObjectId,
+    following?:mongoose.Types.ObjectId,
+    isPrivate?: boolean;
 }

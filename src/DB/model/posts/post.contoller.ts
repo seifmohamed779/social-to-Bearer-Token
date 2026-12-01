@@ -1,4 +1,5 @@
+// import { Router } from "express";
+// import { createPostSchema } from "./post.valid.js";
 
 // const postRouter=Router()
-// postRouter.post("/",multerCloud(),)
-// export default postRouter
+// postRouter.post("/",createPostSchema({}),)

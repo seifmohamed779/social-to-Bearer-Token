@@ -23,6 +23,22 @@ export class RedisServ {
             throw error
         }
     }
+    set = async ({ key, value, ttl }: { key: string; value: string | number; ttl?: number }) => {
+        const val = String(value)
+        return ttl ? this.redisClient.setEx(key, ttl, val) : this.redisClient.set(key, val)
+    }
+
+    get = async (key: string) => this.redisClient.get(key)
+
+    del = async (key: string | string[]) => this.redisClient.del(key)
+
+    ttl = async (key: string) => this.redisClient.ttl(key)
+
+    expire = async (key: string, seconds: number) => this.redisClient.expire(key, seconds)
+
+    incr = async (key: string) => this.redisClient.incr(key)
+
+    exists = async (key: string) => (await this.redisClient.exists(key)) === 1
 }
 
 export const redisService = new RedisServ()

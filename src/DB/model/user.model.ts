@@ -8,13 +8,13 @@ export const userSchema=new mongoose.Schema<IUSER>({
     type:String,
     minlength:2,
     maxlength:16,
-    required:true
+    required:false
     },
     lastName:{
     type:String,
     minlength:2,
     maxlength:16,
-    required:true
+    required:false
     },
     email:{
     type:String,
@@ -38,7 +38,7 @@ export const userSchema=new mongoose.Schema<IUSER>({
     gender:{
     type:Number,
     enum:GenderEnum,
-    default:GenderEnum.MALE
+    default:GenderEnum.MALE,
     },
     DOB:{
         type:String
@@ -50,8 +50,21 @@ export const userSchema=new mongoose.Schema<IUSER>({
     profilePic:String,
     coverPic:[String],
     DeletedAt:Date,
-    changeTime:Date
+    changeTime:Date,
+    followers:[{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"Users"
+    }],
+    following:[{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"Users"
+    }],
+    isPrivate: {
+    type: Boolean,
+    default: false
 },
+},
+
 {
     timestamps:true,
     strictQuery:true,
@@ -83,17 +96,17 @@ userSchema.virtual("userName").set(function(value){
 //     await sendEmail({ to: this.email, subject: "confirm Email" });
 //     }
 // });
-userSchema.pre(["findOne","find"],async function () {
-    console.log("pre find");
-    console.log(this.getQuery());
-    const query=this.getQuery()
-    const{paranoid,...rest}=query
-    if(paranoid==true){
-        this.setQuery({...rest}) 
-    }
-    else{
-        this.setQuery({...rest,isDeleted:{$exists:false}})
-    }
+    userSchema.pre(["findOne","find"],async function () {
+        console.log("pre find");
+        console.log(this.getQuery());
+        const query=this.getQuery()
+        const{paranoid,...rest}=query
+        if(paranoid==true){
+            this.setQuery({...rest}) 
+        }
+        else{
+            this.setQuery({...rest,isDeleted:{$exists:false}})
+        }
 
-});
-export const userModel=mongoose.model<IUSER>("Users",userSchema)
+    });
+    export const userModel=mongoose.model<IUSER>("Users",userSchema)

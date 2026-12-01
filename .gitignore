@@ -3,3 +3,4 @@ dist/
 .env
 .env.*
 !.env.example
+src/config/social-route-68c63-firebase-adminsdk-fbsvc-70d6575508.json

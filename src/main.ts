@@ -5,6 +5,7 @@ import { dbConnection } from "./DB/connection.db.js"
 import { redisService } from "./DB/redis.db.js"
 import { S3Services } from "./common/services/s3.services.js"
 import { pipeline } from "stream/promises"
+import notficitionServices from "./common/services/notficition.services.js"
 async function bootstrap(){
 const app=express()
 app.use(express.json())
@@ -23,6 +24,17 @@ app.get("/upload/*path",async(req:Request,res:Response,next:NextFunction)=>{
         res.setHeader("content",`attachment;filename="${path.pop()}"`)
         pipeline(stream,res)
     }
+})
+app.post('/send-not',async(req:Request,res:Response,next:NextFunction)=>{
+    console.log(req.body);
+    await notficitionServices.sendNots({
+        token:req.body.token,
+        data:{
+            title:"New notficition",
+            body:"new not here from seifff "
+        }
+    })
+    
 })
 app.use(globalerrMiddel)
 app.listen(3000,()=>{

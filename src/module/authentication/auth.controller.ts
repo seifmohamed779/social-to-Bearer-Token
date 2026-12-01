@@ -15,6 +15,11 @@ return {status:201,message:"created",data:result}
 // authRouter.post("/test",multerCloud({}).single("attachment") ,authservice.Test);
 authRouter.post("/login",authservice.signin)
 authRouter.get("/profile",authentication,authservice.profile)
+authRouter.get("/confirm",authservice.confirmEmail)
+authRouter.patch("/update",authentication,authservice.updateProfile)
+authRouter.patch("/follow/:userID",authentication,authservice.follow)
+authRouter.patch("/unfollow/:userID",authentication,authservice.unfollow)
+authRouter.patch("/privacy", authentication, authservice.updatePrivacy);
 // })
 // )
 export default authRouter

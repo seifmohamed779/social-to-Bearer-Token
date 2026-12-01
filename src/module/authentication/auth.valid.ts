@@ -1,30 +1,27 @@
 import * as z from "zod"
 import { validFeilds } from "../../common/types/valid.common.js";
 import { languagEnum } from "../../enums/system.enum.js";
-// const loginBody=(lang:languagEnum)=>{
-//     return z.object({
-//     email:validFeilds(lang).email,
-//     password:validFeilds(lang).password
-// })
-// }
-// export const loginSchema=(lang:languagEnum)=>{
-// return z.object({ 
-//     body:loginBody(lang)
-// });
-// }
-export const signupchema=(lang:languagEnum)=>{
-    return z.strictObject({
+
+export const loginSchema=(lang:languagEnum)=>{
+return z.object({ 
     body:z.strictObject({
+        email:validFeilds(lang).email,
+        password:z.string().min(1)
+    })
+});
+}
+export const signupchema=(lang:languagEnum)=>{
+    return z.object({
+    body:z.object({
         userName:validFeilds(lang).userName,
         confirmPassword:z.string(),
         gender:validFeilds(lang).gender,
         //phone:validFeilds(lang).phone,
-        cofirmPassword:z.string(),
         password:validFeilds(lang).password,
         
     })
 .refine((value)=> {
-    return value.cofirmPassword===value.password
+    return value.confirmPassword===value.password
     },{error:"pass Not matched"} 
 )}
     )}
@@ -42,3 +39,17 @@ export const signupchema=(lang:languagEnum)=>{
 //     },{error:"pass Not matched"})
 // })
 // }
+export const confirmEmailSchema = (lang: languagEnum) =>
+z.object({
+    body: z.strictObject({
+    email: validFeilds(lang).email,
+    otp: z.string().regex(/^\d{6}$/),
+    }),
+})
+
+export const resendOtpSchema = (lang: languagEnum) =>
+z.object({
+    body: z.strictObject({
+    email: validFeilds(lang).email,
+    }),
+})
