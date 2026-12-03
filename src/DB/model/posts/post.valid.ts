@@ -52,10 +52,8 @@ export const UpdatePost = {
                 origin: ["content"]
             });
         }
-
         if (args.tags?.length) {
             const uniqueTags = new Set(args.tags);
-
             if (args.tags.length !== uniqueTags.size) {
                 ctx.addIssue({
                     code: "custom",

@@ -6,12 +6,16 @@ import { redisService } from "./DB/redis.db.js"
 import { S3Services } from "./common/services/s3.services.js"
 import { pipeline } from "stream/promises"
 import notficitionServices from "./common/services/notficition.services.js"
+import postRouter from "./DB/model/posts/post.contoller.js"
+import commentRouter from "./DB/model/comments/comments.controller.js"
 async function bootstrap(){
 const app=express()
 app.use(express.json())
 await dbConnection()
 await redisService.connectRedis()
 app.use("/user",authRouter)
+app.use("/post",postRouter)
+app.use("/comment",commentRouter)
 app.get("/upload/*path",async(req:Request,res:Response,next:NextFunction)=>{
     const{path}=req.params as {path:string[]}
     const key=path.join("/")

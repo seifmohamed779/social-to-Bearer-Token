@@ -7,8 +7,8 @@ export interface IPost{
     attachments:string[],
     createdBy:Types.ObjectId,
     folderId:string,
-    tags:Types.ObjectId,
-    likes:Types.ObjectId,
+    tags:Types.ObjectId[],
+    likes:Types.ObjectId[],
     allowComment:AllowComment,
     availabe:Availability
 }
@@ -19,8 +19,8 @@ trim:true
 attachments:[String],
 folderId:{type:String,trim:true},
 createdBy:{type:Types.ObjectId,ref:"User",required:true},
-likes:{type:Types.ObjectId,ref:"User"},
-tags:{type:Types.ObjectId,ref:"User"},
+likes:[{type:Types.ObjectId,ref:"User"}],
+tags:[{type:Types.ObjectId,ref:"User"}],
 allowComment:{type:String,enum:AllowComment,default:AllowComment.allow},
 availabe:{type:String,enum:Availability,default:Availability.public},
 
@@ -31,4 +31,4 @@ availabe:{type:String,enum:Availability,default:Availability.public},
 
 })
 const postModel=mongoose.models.Post||mongoose.model<IPost>("Post",postSchema)
-export default postSchema
+export default postModel
