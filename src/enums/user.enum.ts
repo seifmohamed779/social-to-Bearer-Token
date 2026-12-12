@@ -1,3 +1,4 @@
+import { GraphQLEnumType } from "graphql"
 
 export enum GenderEnum{
     MALE,
@@ -15,3 +16,10 @@ export enum OtpType {
     CONFIRM_EMAIL = "confirmEmail",
     FORGET_PASSWORD = "forgetPassword"
 }
+export const GraphQLEnum=new GraphQLEnumType({
+    name:"gender",
+    values:{
+        Male:{value:GenderEnum.MALE},
+        FeMale:{value:GenderEnum.FEMALE},
+    }
+})
